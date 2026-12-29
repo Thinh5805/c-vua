@@ -1,0 +1,1 @@
+new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);el.style.width='100%';el.style.height='100%';cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(view);

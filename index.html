@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cờ vua kỳ thú</title>
+<meta name="claude:search" content="Cờ vua kỳ thú: game cờ vua 3D tiếng Việt với quân cờ là các chiến binh nhỏ trên bãi đất giữa rừng low-poly. Chơi với máy hoặc tạo phòng chơi cùng bạn bè bằng mã 6 số.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+
+<!-- Thanh trên: toàn bộ nút điều chỉnh dạng biểu tượng -->
+<div class="bar" id="topbar">
+<button class="ico" id="back" title="Về menu" aria-label="Về menu">🏠</button>
+<span id="roomBadge" hidden><span title="Mã phòng">🔑</span> <b id="roomId"></b> <button class="ico sm" id="copyId" title="Sao chép mã" aria-label="Sao chép mã">📋</button></span>
+<button class="ico" id="lvlBtn" title="Độ khó: Vừa" aria-label="Độ khó">🤖<small>2</small></button>
+<button class="ico" id="promoBtn" title="Phong cấp thành: Hậu" aria-label="Phong cấp">♛</button>
+<button class="ico" id="reset" title="Ván mới" aria-label="Ván mới">🔄</button>
+<button class="ico" id="flip" title="Xoay bàn" aria-label="Xoay bàn">🧭</button>
+<button class="ico" id="timeBtn" title="Ban ngày" aria-label="Chế độ sáng tối">☀️</button>
+<div hidden>
+<select id="level"><option value="1">Dễ</option><option value="2" selected>Vừa</option><option value="3">Khó</option></select>
+<select id="promo"><option value="q">Hậu</option><option value="r">Xe</option><option value="b">Tượng</option><option value="n">Mã</option></select>
+</div>
+</div>
+<div id="view"></div>
+<div class="bar"><div id="status" aria-live="polite">Đang tải…</div></div>
+<!-- Menu chính (phủ lên bàn cờ) -->
+<div id="menu">
+ <section class="screen" id="sHome">
+  <h1>Cờ vua kỳ thú</h1>
+  <p class="sub">Chiến binh nhỏ · Bàn cờ giữa rừng</p>
+  <button class="big" id="start">Bắt đầu</button>
+ </section>
+
+ <section class="screen" id="sMode" hidden>
+  <h2>Chọn chế độ</h2>
+  <button class="big" id="pFriend">Chơi với bạn bè</button>
+  <button class="big" id="pAi">Chơi với máy</button>
+  <button class="link" data-go="sHome">← Quay lại</button>
+ </section>
+
+ <section class="screen" id="sFriend" hidden>
+  <h2>Chơi với bạn bè</h2>
+  <button class="big" id="create">Tạo phòng</button>
+  <button class="big" id="toJoin">Nhập mã phòng</button>
+  <p class="msg" id="msgFriend"></p>
+  <button class="link" data-go="sMode">← Quay lại</button>
+ </section>
+
+ <section class="screen" id="sJoin" hidden>
+  <h2>Nhập mã phòng</h2>
+  <input id="code" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="6 chữ số" autocomplete="off">
+  <button class="big" id="join">Vào phòng</button>
+  <p class="msg" id="msgJoin"></p>
+  <button class="link" data-go="sFriend">← Quay lại</button>
+ </section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="js/core/setup.js"></script>
+<script src="js/core/helpers.js"></script>
+<script src="js/pieces/materials.js"></script>
+<script src="js/pieces/parts.js"></script>
+<script src="js/pieces/person.js"></script>
+<script src="js/pieces/animals.js"></script>
+<script src="js/pieces/builder.js"></script>
+<script src="js/pieces/pawn.js"></script>
+<script src="js/pieces/rook.js"></script>
+<script src="js/pieces/bishop.js"></script>
+<script src="js/pieces/queen.js"></script>
+<script src="js/pieces/king.js"></script>
+<script src="js/pieces/knight.js"></script>
+<script src="js/pieces/cache.js"></script>
+<script src="js/world/terrain.js"></script>
+<script src="js/world/trees.js"></script>
+<script src="js/world/scatter.js"></script>
+<script src="js/world/camp.js"></script>
+<script src="js/world/lake.js"></script>
+<script src="js/world/sky.js"></script>
+<script src="js/world/board.js"></script>
+<script src="js/world/daynight.js"></script>
+<script src="js/game/state.js"></script>
+<script src="js/game/render.js"></script>
+<script src="js/game/status.js"></script>
+<script src="js/game/moves.js"></script>
+<script src="js/ai/evaluate.js"></script>
+<script src="js/ai/player.js"></script>
+<script src="js/net/room.js"></script>
+<script src="js/net/mode.js"></script>
+<script src="js/ui/buttons.js"></script>
+<script src="js/ui/time.js"></script>
+<script src="js/input/controls.js"></script>
+<script src="js/input/resize.js"></script>
+<script src="js/main/loop.js"></script>
+<script src="js/main/boot.js"></script>
+</body></html>
+
