@@ -16,3 +16,6 @@ function applyTimeMode(){
 }
 $('timeBtn').onclick=()=>{timeMode=(timeMode+1)%3;applyTimeMode()};
 applyTimeMode();
+
+// Bật/tắt âm thanh
+$('soundBtn').onclick=()=>{muted=!muted;$('soundBtn').textContent=muted?'🔇':'🔊';$('soundBtn').title='Âm thanh: '+(muted?'tắt':'bật')};

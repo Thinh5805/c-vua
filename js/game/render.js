@@ -4,7 +4,7 @@ function draw(){
  pieces.clear();marks.clear();anim=null;
  const key=last?last.from+last.to+game.fen():null;
  game.board().forEach((row,i)=>row.forEach((p,f)=>{if(!p)return;const s='abcdefgh'[f]+(8-i),[x,z]=sqPos(s),m=makePiece(p.type,p.color);m.position.set(x,0,z);m.userData.sq=s;pieces.add(m);
-  if(last&&s===last.to&&animKey!==key){anim={m,from:sqPos(last.from),to:[x,z],t:performance.now()};animKey=key}}));
+  if(last&&s===last.to&&animKey!==key){anim={m,from:sqPos(last.from),to:[x,z],t:performance.now()};animKey=key;playMoveSound(last)}}));
  const mk=(geo,c,x,z,op=1,y=.012)=>{const o=add(marks,geo,new T.MeshBasicMaterial({color:c,transparent:op<1,opacity:op,depthWrite:false}),x,y,z);o.castShadow=o.receiveShadow=false;return o};
  const flat=o=>(o.rotation.x=-Math.PI/2,o);
  const ring=(s,c,r)=>{const[x,z]=sqPos(s);flat(mk(new T.RingGeometry(r,.47,28),c,x,z))};
